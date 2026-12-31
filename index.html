@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apartamento 64 m² — Projeto de Interiores & Móveis Planejados 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #fbf9f5;
+      --ink: #24211e;
+      --muted: #6c655d;
+      --line: rgba(62, 58, 54, 0.14);
+      --charcoal: #3e3a36;
+      --oak: #d5b996;
+      --taupe: #c7beb2;
+      --stone: #e6dfd4;
+      --brass: #b89b6a;
+      --sage: #8d9a87;
+      --terra: #b97d63;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 32px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .meta {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 32px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+    h1 em { font-style: italic; color: var(--charcoal); }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 48ch;
+      margin-bottom: 32px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .stat strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    .stat span {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--charcoal);
+      color: var(--bg);
+      background: var(--charcoal);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .palette {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 32px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .swatch-box {
+      height: 76px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 10px;
+    }
+    .swatch strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .swatch span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+      display: grid;
+      gap: 72px;
+    }
+    .plate {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .plate.reverse {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    }
+    .plate.reverse .plate-media { order: 2; }
+    .plate.reverse .plate-copy { order: 1; }
+    .plate.plan {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+    .plate-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: transform 0.35s ease;
+    }
+    .plate-media img:hover { transform: scale(1.01); }
+    .plate-num {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .plate-copy h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .plate-copy p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 20px;
+    }
+    .specs {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .specs li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .specs li span:first-child { color: var(--muted); }
+    .specs li span:last-child { font-weight: 500; text-align: right; }
+
+    footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 32px 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    dialog#lightbox {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      border: none;
+      padding: 32px;
+      background: rgba(24, 22, 20, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+    dialog#lightbox[open] { display: flex; }
+    dialog#lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+    .lb-caption {
+      color: #f6f3ee;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .lb-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 8px 14px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .plate, .plate.reverse, .plate.plan {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .plate.reverse .plate-media { order: 0; }
+      .plate.reverse .plate-copy { order: 0; }
+      .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Apartamento 64 m²</div>
+    <div class="meta">Dossiê 3D · Móveis Planejados · Estilo Warm Minimalist / Japandi</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">2 Dormitórios com Suíte e Sacada · 64,26 m²</div>
+      <h1>Arquitetura calma, <em>marcenaria sob medida</em> em 3D.</h1>
+      <p class="lead">
+        Proposta completa de interiores e móveis planejados para apartamento de 64,26 m², fiel à geometria real de paredes, aberturas, sacada, laje técnica e churrasqueira.
+      </p>
+      <div class="stats">
+        <div class="stat"><strong>64,26 m²</strong><span>Área privativa</span></div>
+        <div class="stat"><strong>2D + Suíte</strong><span>Com sacada</span></div>
+        <div class="stat"><strong>5 Pranchas</strong><span>Planta + 3D</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#galeria">Explorar renders 3D</a>
+        <a class="btn secondary" href="3d/index.html">Abrir maquete 3D interativa</a>
+        <a class="btn secondary" href="plantas/planta-mobiliada-referencia.png">Planta mobiliada (ref.)</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="renders/01-maquete-3d-isometrica.png" alt="Maquete 3D isométrica do apartamento de 64 m² com móveis planejados" data-caption="01 — Maquete 3D Isométrica Cutaway · Apartamento 64 m²" />
+    </div>
+  </section>
+
+  <section class="palette">
+    <h2 class="section-title">Paleta de Materiais</h2>
+    <p class="section-sub">Seleção atemporal inspirada em editoriais de arquitetura (Architectural Digest / Kinfolk / Japandi).</p>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch-box" style="background: var(--oak);"></div><strong>Carvalho Europeu</strong><span>Piso e ripados</span></div>
+      <div class="swatch"><div class="swatch-box" style="background: var(--taupe);"></div><strong>Laca Taupe Fosca</strong><span>Marcenaria sem puxador</span></div>
+      <div class="swatch"><div class="swatch-box" style="background: var(--stone);"></div><strong>Travertino / Taj Mahal</strong><span>Bancadas e áreas frias</span></div>
+      <div class="swatch"><div class="swatch-box" style="background: var(--brass);"></div><strong>Latão Champanhe</strong><span>Metais escovados</span></div>
+      <div class="swatch"><div class="swatch-box" style="background: var(--sage);"></div><strong>Verde Sálvia</strong><span>Têxteis e acentos</span></div>
+      <div class="swatch"><div class="swatch-box" style="background: var(--terra);"></div><strong>Terracota Suave</strong><span>Cerâmicas e almofadas</span></div>
+    </div>
+  </section>
+
+  <main id="galeria">
+    <article class="plate">
+      <div class="plate-media">
+        <img src="renders/02-living-jantar-cozinha.png" alt="Render 3D do living, jantar e cozinha integrados" data-caption="02 — Living, Jantar e Cozinha Integrados" />
+      </div>
+      <div class="plate-copy">
+        <div class="plate-num">Prancha 02 · Área Social</div>
+        <h2>Living, jantar &amp; cozinha integrados</h2>
+        <p>
+          Península em quartzito Taj Mahal com borda cascata dividindo suavemente o preparo da área de estar. Painel ripado piso-teto em carvalho com LED quente 2700K, marcenaria aérea sem puxadores em laca taupe e conexão direta com a sacada iluminada.
+        </p>
+        <ul class="specs">
+          <li><span>Estar / Jantar</span><span>15,43 m²</span></li>
+          <li><span>Cozinha / Serviço</span><span>8,52 m²</span></li>
+          <li><span>Sacada</span><span>4,70 m²</span></li>
+          <li><span>Laje técnica</span><span>1,51 m²</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="plate reverse">
+      <div class="plate-media">
+        <img src="renders/03-suite-master-closet.png" alt="Render 3D da suíte master com closet planejado em L" data-caption="03 — Suíte Master com Closet em L Iluminado" />
+      </div>
+      <div class="plate-copy">
+        <div class="plate-num">Prancha 03 · Área Íntima</div>
+        <h2>Suíte master &amp; closet em L</h2>
+        <p>
+          Cabeceira ripada de parede a parede com sanca iluminada, criados-mudos suspensos e closet em L sob medida com portas em vidro canelado/transparente, fita de LED vertical embutida e gaveteiros em laca taupe. Acesso direto ao banho em travertino com metais em latão escovado.
+        </p>
+        <ul class="specs">
+          <li><span>Suíte</span><span>10,54 m² (2,60 × 3,80 m)</span></li>
+          <li><span>Banho da suíte</span><span>3,11 m² (1,33 × 2,60 m)</span></li>
+          <li><span>Circulação</span><span>1,58 m²</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="plate">
+      <div class="plate-media">
+        <img src="renders/04-dormitorio-2-home-office.png" alt="Render 3D do dormitório 2 com home office planejado" data-caption="04 — Dormitório 2 / Home Office Sob Medida" />
+      </div>
+      <div class="plate-copy">
+        <div class="plate-num">Prancha 04 · Quarto Versátil</div>
+        <h2>Dormitório 2 &amp; home office</h2>
+        <p>
+          Cada centímetro dos 7,00 m² aproveitado com marcenaria inteligente: bancada em L suspensa sob a luz natural da janela, prateleiras finas com LED embutido, daybed em linho com gavetões inferiores e guarda-roupa piso-teto sem puxadores com detalhes verticais em carvalho.
+        </p>
+        <ul class="specs">
+          <li><span>Dormitório 2</span><span>7,00 m² (2,50 × 2,80 m)</span></li>
+          <li><span>Banho social</span><span>3,05 m² (1,33 × 2,50 m)</span></li>
+          <li><span>Conceito</span><span>Escritório + Hóspedes</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="plate plan">
+      <div class="plate-media">
+        <img src="renders/00-planta-editorial.png" alt="Planta humanizada editorial do apartamento de 64 m²" data-caption="00 — Planta Baixa Humanizada Editorial" />
+      </div>
+      <div class="plate-copy">
+        <div class="plate-num">Prancha 00 · Implantação</div>
+        <h2>Planta humanizada editorial</h2>
+        <p>
+          Vista ortográfica superior em papel alabastro mantendo 100% da orientação real da planta (sacada à esquerda, banheiros alinhados à direita, entrada e churrasqueira na lateral inferior direita). Clique em qualquer imagem acima para abrir em tela cheia.
+        </p>
+        <div class="actions" style="margin-top: 24px;">
+          <a class="btn secondary" href="plantas/planta-mobiliada-referencia.png">Planta mobiliada base (PNG)</a>
+          <a class="btn secondary" href="3d/index.html">Abrir maquete 3D interativa</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>Apartamento 64 m² · 2D com Suíte e Sacada · Dossiê conceitual de móveis planejados</span>
+    <span><a href="3d/index.html">Maquete 3D interativa</a> · <a href="plantas/planta-mobiliada-referencia.png">Planta mobiliada base</a></span>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Visualizador de imagem">
+    <button class="lb-close" type="button" id="lb-close">Fechar (Esc)</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lb-caption" id="lb-caption"></div>
+  </dialog>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-caption');
+    const lbClose = document.getElementById('lb-close');
+
+    document.querySelectorAll('img[data-caption]').forEach((img) => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = img.dataset.caption || '';
+        lb.showModal();
+      });
+    });
+
+    lbClose.addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) lb.close();
+    });
+  </script>
+</body>
+</html>
